@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ملف المراجعة التفاعلي الشامل — كيمياء 1</title>
+<style>
+:root{--bg:#050d1a;--card:rgba(12,27,48,.86);--c1:#00f2fe;--c2:#4facfe;--c3:#00e676;--c4:#ffab00;--c5:#c084fc;--txt:#f4f9ff;--mut:#94b3d4;--brd:rgba(0,242,254,.28)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Tajawal","Segoe UI","Simplified Arabic",Tahoma,sans-serif}
+body{background:radial-gradient(ellipse at top,#112d52 0%,var(--bg) 62%,#02060d 100%);color:var(--txt);min-height:100vh;padding-bottom:44px;overflow-x:hidden}
+.lab-bg{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2300f2fe' stroke-width='1.2'%3E%3Cpolygon points='55,20 85,37 85,72 55,89 25,72 25,37'/%3E%3Ccircle cx='55' cy='54' r='17' stroke-dasharray='4 3'/%3E%3Cline x1='85' y1='37' x2='115' y2='22'/%3E%3Ccircle cx='120' cy='20' r='5' fill='%2300e676'/%3E%3Cpath d='M175 110 h20 m-16 0 v18 l-18 36 c-2 5 1 10 7 10 h34 c6 0 9-5 7-10 l-18-36 v-18'/%3E%3Ccircle cx='185' cy='158' r='3' fill='%23ffab00'/%3E%3C/g%3E%3C/svg%3E")}
+.wrap{max-width:980px;margin:0 auto;padding:18px 15px;position:relative;z-index:1}
+.hero{background:linear-gradient(135deg,rgba(15,43,78,.94),rgba(7,20,40,.97));border:1px solid var(--brd);border-radius:26px;padding:24px 26px;box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-60px;left:-40px;width:280px;height:280px;background:radial-gradient(circle,rgba(0,242,254,.2),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;bottom:-70px;right:15%;width:240px;height:240px;background:radial-gradient(circle,rgba(0,230,118,.14),transparent 70%);pointer-events:none}
+.hero h1{font-size:1.72rem;font-weight:800;background:linear-gradient(90deg,#ffffff,var(--c1),var(--c3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:7px}
+.hero p{color:var(--mut);font-size:1.02rem;line-height:1.55}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:rgba(0,242,254,.1);border:1px solid rgba(0,242,254,.35);color:var(--c1);padding:5px 13px;border-radius:999px;font-size:.85rem;font-weight:700}
+.chip.g{background:rgba(0,230,118,.1);border-color:rgba(0,230,118,.35);color:var(--c3)}
+.chip.a{background:rgba(255,171,0,.12);border-color:rgba(255,171,0,.38);color:var(--c4)}
+.scene{width:210px;height:132px;flex-shrink:0;filter:drop-shadow(0 0 18px rgba(0,242,254,.38))}
+@keyframes spinA{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes spinB{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes rise1{0%{transform:translateY(0) scale(1);opacity:.95}100%{transform:translateY(-34px) scale(.6);opacity:0}}
+@keyframes rise2{0%{transform:translateY(0) scale(1);opacity:.9}100%{transform:translateY(-28px) scale(.5);opacity:0}}
+@keyframes glowPulse{0%,100%{opacity:.75}50%{opacity:1}}
+.orb1{transform-origin:42px 66px;animation:spinA 11s linear infinite}
+.orb2{transform-origin:42px 66px;animation:spinB 15s linear infinite}
+.hex-float{animation:floatY 4s ease-in-out infinite}
+.b1{animation:rise1 2.2s infinite ease-in}
+.b2{animation:rise2 2.8s .7s infinite ease-in}
+.b3{animation:rise1 2.5s 1.3s infinite ease-in}
+.liq-glow{animation:glowPulse 3s ease-in-out infinite}
+.hud{position:sticky;top:10px;z-index:30;background:rgba(8,21,40,.93);backdrop-filter:blur(14px);border:1px solid var(--brd);border-radius:18px;padding:12px 16px;margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.hud-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:6px 12px;border-radius:12px;font-size:.88rem;font-weight:700}
+.pill b{color:var(--c3);font-size:1.02rem}
+.timer{display:flex;align-items:center;gap:7px;background:rgba(255,171,0,.1);border:1px solid rgba(255,171,0,.38);padding:6px 11px;border-radius:12px;flex-wrap:wrap}
+.t-time{font-family:monospace;font-size:1.18rem;font-weight:800;color:var(--c4);min-width:58px;text-align:center;direction:ltr}
+.timer.warn{background:rgba(255,82,82,.2);border-color:#ff5252;animation:pulse 1s infinite}
+.timer.warn .t-time{color:#ff5252}
+.timer.ringing{background:rgba(255,23,68,.35);border-color:#ff1744;box-shadow:0 0 22px rgba(255,23,68,.55);animation:pulse .5s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.btn-s{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:4px 9px;font-size:.82rem;font-weight:700;cursor:pointer;transition:.2s}
+.btn-s:hover{background:var(--c1);color:#041220}
+.btn-stop-alarm{background:#ff1744;color:#fff;border:none;border-radius:8px;padding:5px 11px;font-size:.84rem;font-weight:800;cursor:pointer;box-shadow:0 0 12px rgba(255,23,68,.7)}
+select.t-sel{background:#0a1d36;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:4px 6px;font-size:.82rem;font-weight:700}
+.pbar-bg{width:100%;height:7px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.pbar{height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--c3));transition:width .35s}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:var(--card);color:var(--mut);border:1px solid rgba(255,255,255,.12);padding:9px 16px;border-radius:12px;font-size:.94rem;font-weight:700;cursor:pointer;transition:.2s}
+.tab.active{background:linear-gradient(135deg,var(--c1),var(--c2));color:#041322;border-color:transparent;box-shadow:0 4px 16px rgba(0,242,254,.35)}
+.btn-mix{background:rgba(0,230,118,.12);color:var(--c3);border:1px solid rgba(0,230,118,.4);padding:9px 14px;border-radius:12px;font-size:.88rem;font-weight:700;cursor:pointer;transition:.2s}
+.btn-mix:hover{background:var(--c3);color:#031a0e}
+.qcard{background:var(--card);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:18px 20px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:.2s}
+.qcard:hover{border-color:rgba(0,242,254,.35)}
+.qhead{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.elem-box{min-width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,rgba(0,242,254,.2),rgba(79,172,254,.1));border:1.5px solid rgba(0,242,254,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.elem-num{font-size:.68rem;color:var(--c1);font-weight:700;line-height:1}
+.elem-sym{font-size:1.05rem;font-weight:800;color:#fff;line-height:1.15}
+.qtxt{font-size:1.08rem;font-weight:700;line-height:1.55;padding-top:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.opt{background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.12);color:var(--txt);border-radius:12px;padding:11px 14px;text-align:right;font-size:.98rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.2s}
+.opt:hover:not(:disabled){background:rgba(0,242,254,.12);border-color:var(--c1);transform:translateY(-1px)}
+.opt:disabled{cursor:default}
+.okey{width:27px;height:27px;border-radius:8px;background:rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.88rem;color:var(--c1);flex-shrink:0}
+.opt.ok{background:rgba(0,230,118,.18);border-color:var(--c3)}
+.opt.ok .okey{background:var(--c3);color:#021a0d}
+.opt.no{background:rgba(255,82,82,.18);border-color:#ff5252}
+.opt.no .okey{background:#ff5252;color:#fff}
+.fb{margin-top:12px;padding:12px 15px;border-radius:12px;font-size:.94rem;line-height:1.6;display:none}
+.fb.show{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.fb.ok{background:rgba(0,230,118,.12);border-right:4px solid var(--c3);color:#c8f7dc}
+.fb.no{background:rgba(255,82,82,.12);border-right:4px solid #ff5252;color:#ffd6d6}
+.fb-title{font-weight:800;font-size:.98rem;display:block;margin-bottom:3px}
+.pcard{background:linear-gradient(145deg,rgba(18,38,66,.92),rgba(10,23,42,.95));border:1px solid rgba(255,171,0,.3);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.given{display:inline-block;background:rgba(255,171,0,.12);color:var(--c4);border:1px solid rgba(255,171,0,.35);padding:4px 12px;border-radius:8px;font-size:.88rem;font-weight:700;margin-bottom:14px}
+.srow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;background:rgba(255,255,255,.03);padding:10px 12px;border-radius:10px}
+.slbl{font-weight:700;font-size:.95rem;min-width:210px}
+.sinp{background:#060f1d;border:1.5px solid rgba(0,242,254,.4);color:#fff;padding:7px 10px;border-radius:8px;width:115px;font-size:1rem;font-weight:700;text-align:center;direction:ltr}
+.btn-chk{background:linear-gradient(135deg,var(--c4),#ff8f00);color:#1a0f00;border:none;padding:7px 14px;border-radius:8px;font-weight:800;font-size:.88rem;cursor:pointer}
+.sres{font-size:.92rem;font-weight:700;width:100%;margin-top:4px}
+.foot{text-align:left;margin-top:26px;padding:0 6px;color:var(--mut);font-size:.86rem}
+.foot b{color:var(--c1)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="lab-bg"></div>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>ملف المراجعة التفاعلي الشامل — كيمياء 1</h1>
+      <p>59 سؤالاً موضوعياً شاملاً لجميع فصول المقرر + 4 مسائل حسابية تفاعلية في المول (بدون آلة حاسبة)</p>
+      <div class="chips">
+        <span class="chip">⚛️ الصف الأول الثانوي (بنات)</span>
+        <span class="chip g">🔊 أصوات تفاعلية وتغذية راجعة فورية</span>
+        <span class="chip a">⏱️ مؤقت زمني بمنبه مستمر</span>
+      </div>
+    </div>
+
+    <svg class="scene" viewBox="0 0 220 135" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="liq1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00f2fe"/><stop offset="100%" stop-color="#00e676"/></linearGradient>
+        <linearGradient id="liq2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffab00"/><stop offset="100%" stop-color="#ff5252"/></linearGradient>
+        <linearGradient id="liq3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#4facfe"/></linearGradient>
+      </defs>
+      <g class="orb1">
+        <ellipse cx="42" cy="66" rx="34" ry="12" fill="none" stroke="#00f2fe" stroke-width="1.7" transform="rotate(-30 42 66)"/>
+        <ellipse cx="42" cy="66" rx="34" ry="12" fill="none" stroke="#4facfe" stroke-width="1.7" transform="rotate(30 42 66)"/>
+        <circle cx="71" cy="49" r="3.4" fill="#00f2fe"/>
+        <circle cx="13" cy="83" r="3.4" fill="#4facfe"/>
+      </g>
+      <g class="orb2">
+        <ellipse cx="42" cy="66" rx="34" ry="12" fill="none" stroke="#00e676" stroke-width="1.7" transform="rotate(90 42 66)"/>
+        <circle cx="42" cy="32" r="3.4" fill="#00e676"/>
+      </g>
+      <circle cx="42" cy="66" r="7" fill="url(#liq1)"/>
+      <g class="hex-float" stroke="#c084fc" stroke-width="1.8" fill="none">
+        <polygon points="104,16 121,26 121,46 104,56 87,46 87,26"/>
+        <circle cx="104" cy="36" r="9.5" stroke="#00f2fe" stroke-dasharray="3 2"/>
+        <circle cx="104" cy="16" r="2.5" fill="#c084fc"/>
+        <circle cx="121" cy="46" r="2.5" fill="#00f2fe"/>
+        <circle cx="87" cy="46" r="2.5" fill="#00e676"/>
+      </g>
+      <path d="M126 30 H150 M130 30 V54 L108 104 C105 111 109 118 117 118 H159 C167 118 171 111 168 104 L146 54 V30"
+            fill="rgba(7,20,40,.88)" stroke="#e0f7fa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="liq-glow" d="M117 85 L111 102 C109 108 112 113 119 113 H157 C164 113 167 108 165 102 L159 85 Z" fill="url(#liq1)"/>
+      <circle class="b1" cx="131" cy="102" r="3.4" fill="#ffffff"/>
+      <circle class="b2" cx="145" cy="105" r="2.6" fill="#ffffff"/>
+      <circle class="b3" cx="138" cy="95" r="2.2" fill="#e0f7fa"/>
+      <rect x="178" y="42" width="13" height="72" rx="6.5" fill="rgba(7,20,40,.88)" stroke="#ffab00" stroke-width="2"/>
+      <rect class="liq-glow" x="180.5" y="72" width="8" height="39" rx="4" fill="url(#liq2)"/>
+      <circle class="b2" cx="184.5" cy="94" r="2" fill="#fff"/>
+      <rect x="197" y="52" width="13" height="62" rx="6.5" fill="rgba(7,20,40,.88)" stroke="#c084fc" stroke-width="2"/>
+      <rect class="liq-glow" x="199.5" y="78" width="8" height="33" rx="4" fill="url(#liq3)"/>
+      <circle class="b1" cx="203.5" cy="96" r="2" fill="#fff"/>
+    </svg>
+  </header>
+
+  <div class="hud">
+    <div class="hud-stats">
+      <div class="pill">النتيجة: <b id="sc">0</b> / 63</div>
+      <div class="pill">المُنجز: <b id="dn">0</b> / 63</div>
+      <button class="btn-s" id="sndBtn" onclick="toggleMute()">🔊 الصوت: مفعّل</button>
+    </div>
+    <div class="timer" id="tbox">
+      <span>⏱️</span>
+      <select class="t-sel" id="tsel" onchange="setPreset()">
+        <option value="60">1 د</option>
+        <option value="1800">30 د</option>
+        <option value="2700" selected>45 د</option>
+        <option value="3600">60 د</option>
+        <option value="5400">90 د</option>
+      </select>
+      <div class="t-time" id="tdisp">45:00</div>
+      <button class="btn-s" id="tbtn" onclick="toggleT()">ابدئي</button>
+      <button class="btn-s" onclick="resetT()">إعادة</button>
+      <button class="btn-stop-alarm hide" id="stopAlarmBtn" onclick="stopAlarm()">🔕 إيقاف المنبه</button>
+    </div>
+    <div class="pbar-bg"><div class="pbar" id="pbar"></div></div>
+  </div>
+
+  <div class="nav">
+    <div class="tabs">
+      <button class="tab active" id="bAll" onclick="go('all')">الكل (63)</button>
+      <button class="tab" id="bMcq" onclick="go('mcq')">الاختيار من متعدد (59)</button>
+      <button class="tab" id="bPrb" onclick="go('prb')">مسائل المول (4)</button>
+    </div>
+    <button class="btn-mix" onclick="mix()">🔀 خلط الأسئلة وإعادة المحاولة</button>
+  </div>
+
+  <div id="mcqBox"></div>
+  <div id="prbBox"></div>
+
+  <footer class="foot"><b>أ/ أمل عبدالله العمر</b></footer>
+</div>
+
+<script>
+const M0=[{"q": "يحتوي مول واحد من أي مادة على عدد من الجسيمات يساوي تقريباً:", "o": ["6.02 × 10²³", "1.204 × 10²⁴", "1.806 × 10²⁴", "2.408 × 10²⁴"], "a": 0, "e": "عدد أفوجادرو = 6.02 × 10²³."}, {"q": "أي الأمثلة الآتية يمثل بحثاً تطبيقياً؟", "o": ["دراسة تركيب الذرة لفهم طبيعتها", "تطوير دواء لعلاج مرض", "دراسة حركة الإلكترونات", "تفسير اختلاف خواص العناصر"], "a": 1, "e": "البحث التطبيقي يُجرى لحل مشكلة محددة مثل تطوير دواء."}, {"q": "أي العبارات الآتية تصف تحلل ألفا وصفاً صحيحاً؟", "o": ["انبعاث إلكترون من النواة", "انبعاث موجات كهرومغناطيسية فقط", "انبعاث بروتونين ونيوترونين معاً", "اكتساب النواة إلكتروناً"], "a": 2, "e": "جسيم ألفا يتكون من بروتونين ونيوترونين."}, {"q": "ذرة متعادلة عددها الذري (11) وعددها الكتلي (23)، كم عدد النيوترونات فيها؟", "o": ["10", "14", "16", "12"], "a": 3, "e": "عدد النيوترونات = 23 − 11 = 12."}, {"q": "صيغة تبين أصغر نسبة عددية صحيحة لمولات العناصر في المركب:", "o": ["الصيغة الجزيئية", "الصيغة البنائية", "الصيغة الأولية", "المعادلة الأيونية"], "a": 2, "e": "الصيغة الأولية تبين أبسط نسبة عددية صحيحة."}, {"q": "طريقة لفصل مكونات الحبر أو الأصباغ اعتماداً على سرعة انجذابها:", "o": ["الترشيح", "التقطير", "التبلور", "الكروماتوجرافيا"], "a": 3, "e": "الكروماتوجرافيا تفصل المكونات حسب سرعة انجذابها."}, {"q": "من قواعد السلامة الأساسية في مختبر الكيمياء:", "o": ["ارتداء نظارات الأمان", "تذوق المواد الكيميائية", "إرجاع الفائض للعبوة الأصلية", "العمل دون إشراف"], "a": 0, "e": "ارتداء نظارات الأمان أساسي لحماية العينين."}, {"q": "حالة المادة التي لها شكل وحجم ثابتان وجسيماتها متراصة بإحكام:", "o": ["السائلة", "الغازية", "الصلبة", "البلازما"], "a": 2, "e": "المادة الصلبة ثابتة الشكل والحجم."}, {"q": "الأيونات التي لا تشارك في التفاعل الكيميائي في المحلول المائي تُسمّى:", "o": ["أيونات متفرجة", "رواسب", "عوامل حفازة", "نواتج غازية"], "a": 0, "e": "الأيونات المتفرجة لا تشارك في التفاعل الفعلي."}, {"q": "كم تبلغ الكتلة المولية لمركب الماء (H₂O)؟ علماً بأن (H = 1 , O = 16):", "o": ["17 g/mol", "18 g/mol", "32 g/mol", "34 g/mol"], "a": 1, "e": "(2 × 1) + 16 = 18 g/mol."}, {"q": "مركب أيوني صلب يحتجز داخله جزيئات ماء بنسب محددة يُسمّى:", "o": ["الملح المائي", "الملح اللامائي", "المخلوط المعلق", "المحلول المشبع"], "a": 0, "e": "الملح المائي يحتجز جزيئات ماء في بنيته البلورية."}, {"q": "الكتلة بالجرام لمول واحد من أي مادة نقية تُسمّى:", "o": ["الكتلة الذرية", "الكتلة المولية", "العدد الذري", "الكثافة"], "a": 1, "e": "الكتلة المولية هي كتلة مول واحد من المادة."}, {"q": "نوع التفاعل الكيميائي الآتي: Zn + 2HCl → ZnCl₂ + H₂ هو:", "o": ["اتحاد", "تفكك", "إحلال بسيط", "إحلال مزدوج"], "a": 2, "e": "حل الخارصين محل الهيدروجين فهو إحلال بسيط."}, {"q": "عند احتراق غاز الميثان (CH₄) احتراقاً كاملاً في كمية كافية من الأكسجين، فإن النواتج هي:", "o": ["الكربون والهيدروجين", "ثاني أكسيد الكربون والماء", "أول أكسيد الكربون والهيدروجين", "الكربون والماء"], "a": 1, "e": "الاحتراق الكامل للهيدروكربونات ينتج ثاني أكسيد الكربون والماء."}, {"q": "مادة صلبة تنتج خلال تفاعل كيميائي في محلول مائي وتنفصل عنه:", "o": ["الراسب", "المذيب", "العامل الحفاز", "الأيون المتفرج"], "a": 0, "e": "الراسب مادة صلبة تنفصل عن المحلول."}, {"q": "يدل الرمز (aq) في المعادلة الكيميائية على أن المادة:", "o": ["صلبة", "سائلة", "غازية", "محلول مائي"], "a": 3, "e": "الرمز (aq) يعني محلول مائي."}, {"q": "تختلف نظائر العنصر الواحد في عدد:", "o": ["النيوترونات", "البروتونات", "الإلكترونات في الذرات المتعادلة", "الشحنات الموجبة في النواة"], "a": 0, "e": "النظائر تتساوى في البروتونات وتختلف في النيوترونات."}, {"q": "المعاملات الصحيحة لوزن المعادلة: H₂ + O₂ → H₂O (من اليسار لليمين) هي:", "o": ["1 , 1 , 1", "2 , 1 , 2", "1 , 2 , 2", "2 , 2 , 1"], "a": 1, "e": "المعادلة الموزونة: 2H₂ + O₂ → 2H₂O."}, {"q": "أي فروع الكيمياء الآتية يهتم بدراسة مركبات الكربون؟", "o": ["الكيمياء التحليلية", "الكيمياء الفيزيائية", "الكيمياء العضوية", "الكيمياء النووية"], "a": 2, "e": "الكيمياء العضوية تختص بدراسة معظم المواد التي تحتوي على عنصر الكربون."}, {"q": "العدد الكتلي للذرة يساوي مجموع أعداد:", "o": ["البروتونات والإلكترونات", "البروتونات والنيوترونات", "الإلكترونات والنيوترونات", "الإلكترونات فقط"], "a": 1, "e": "العدد الكتلي = البروتونات + النيوترونات."}, {"q": "في المعادلة الكيميائية الموزونة، تعبر المعاملات المكتوبة قبل الصيغ عن:", "o": ["أعداد البروتونات", "النسب بين أعداد الجسيمات", "الأعداد الذرية", "الشحنات الكهربائية"], "a": 1, "e": "المعاملات توضح النسب العددية بين الجسيمات والمولات."}, {"q": "العلم الذي يهتم بدراسة المادة والتغيرات التي تطرأ عليها هو:", "o": ["علم الفيزياء", "علم الكيمياء", "علم الأحياء", "علم الفلك"], "a": 1, "e": "علم الكيمياء يعنى بدراسة المادة وتكوينها والتغيرات التي تطرأ عليها."}, {"q": "يُصنّف التفاعل الكيميائي الآتي: 2Mg + O₂ → 2MgO على أنه تفاعل:", "o": ["اتحاد (تكوين)", "تفكك", "إحلال مزدوج", "إحلال بسيط"], "a": 0, "e": "اتحاد مادتين لتكوين مادة واحدة هو تفاعل تكوين."}, {"q": "العدد الذري لأي عنصر يساوي عدد:", "o": ["النيوترونات", "البروتونات", "النيوكلونات", "النظائر"], "a": 1, "e": "العدد الذري يساوي عدد البروتونات."}, {"q": "عند دراسة تأثير درجة الحرارة في سرعة ذوبان السكر في الماء، فإن المتغير المستقل هو:", "o": ["كتلة الماء", "كمية السكر المذابة", "نوع الوعاء المستخدم", "درجة حرارة الماء"], "a": 3, "e": "المتغير المستقل هو العامل الذي يغيّره الباحث عمداً."}, {"q": "ما الصيغة الأولية لمركب صيغته الجزيئية (C₆H₁₂O₆)؟", "o": ["CH₂O", "CH₄O", "C₂H₂O", "CHO₂"], "a": 0, "e": "بقسمة الأعداد على 6 نحصل على CH₂O."}, {"q": "أي التغيرات الآتية يُعدّ تغيراً كيميائياً؟", "o": ["صدأ الحديد", "انصهار الجليد", "تبخر الماء", "تقطيع الورق"], "a": 0, "e": "صدأ الحديد ينتج مادة جديدة (أكسيد الحديد)."}, {"q": "بيانات تصف اللون أو الرائحة أو الشكل دون أرقام تُسمّى بيانات:", "o": ["كمية", "نوعية", "حسابية", "تجريبية"], "a": 1, "e": "البيانات النوعية تصف الخواص بالحواس دون أرقام."}, {"q": "في التفاعل: AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)، ما الأيونات المتفرجة؟", "o": ["Ag⁺ و Cl⁻", "Ag⁺ و NO₃⁻", "Na⁺ و Cl⁻", "Na⁺ و NO₃⁻"], "a": 3, "e": "الأيونات المتفرجة تبقى ذائبة دون مشاركة: Na⁺ و NO₃⁻."}, {"q": "أي الخواص الآتية تُعدّ خاصية فيزيائية للمادة؟", "o": ["الصدأ", "الاحتراق", "درجة الغليان", "التأكسد"], "a": 2, "e": "درجة الغليان خاصية فيزيائية."}, {"q": "ما كتلة (2 mol) من الكربون؟ علماً بأن الكتلة المولية للكربون تساوي (12 g/mol):", "o": ["12 g", "24 g", "6 g", "36 g"], "a": 1, "e": "الكتلة = 2 × 12 = 24 g."}, {"q": "تفاعل يحل فيه عنصر محل عنصر آخر في مركب يُسمّى تفاعل:", "o": ["تكوين", "تفكك", "إحلال بسيط", "احتراق"], "a": 2, "e": "في الإحلال البسيط يحل عنصر محل آخر في مركب."}, {"q": "العالم الذي اكتشف الإلكترون باستخدام أنبوب أشعة المهبط هو:", "o": ["دالتون", "طومسون", "رذرفورد", "تشادويك"], "a": 1, "e": "اكتشف طومسون الإلكترون بأنبوب أشعة المهبط."}, {"q": "أي الخواص الآتية تُعدّ خاصية كيميائية للمادة؟", "o": ["الكثافة", "درجة الانصهار", "اللون", "القابلية للاشتعال"], "a": 3, "e": "القابلية للاشتعال تصف قدرة المادة على التفاعل وتكوين مواد جديدة."}, {"q": "يتكون الماء دائماً من الهيدروجين والأكسجين بنسبة كتلية ثابتة مهما اختلف مصدره، يعبر ذلك عن قانون:", "o": ["حفظ الكتلة", "النسب المتضاعفة", "بقاء الطاقة", "النسب الثابتة"], "a": 3, "e": "قانون النسب الثابتة: المركب يتكون من العناصر نفسها بنسب كتلية ثابتة."}, {"q": "طريقة فصل تعتمد على اختلاف درجات غليان المواد في المخلوط:", "o": ["التسامي", "التقطير", "الترشيح", "الالتقاط باليد"], "a": 1, "e": "التقطير يفصل السوائل لاختلاف درجات غليانها."}, {"q": "أشعة كهرومغناطيسية عالية الطاقة ليس لها كتلة ولا شحنة كهربائية:", "o": ["أشعة ألفا", "أشعة بيتا", "أشعة جاما", "أشعة المهبط"], "a": 2, "e": "أشعة جاما موجات كهرومغناطيسية متعادلة وعديمة الكتلة."}, {"q": "كم عدد مولات ذرات الأكسجين في مول واحد من (CO₂)؟", "o": ["1 mol", "3 mol", "4 mol", "2 mol"], "a": 3, "e": "جزيء CO₂ يحتوي على ذرتي أكسجين، أي 2 mol."}, {"q": "تفسير مؤقت لظاهرة تمت ملاحظتها، ويمكن اختباره بالتجربة، يُسمّى:", "o": ["فرضية", "نظرية", "قانوناً علمياً", "استنتاجاً نهائياً"], "a": 0, "e": "الفرضية تفسير مؤقت قابل للاختبار التجريبي."}, {"q": "كم مولاً يوجد في (36 g) من الماء؟ علماً بأن الكتلة المولية للماء (18 g/mol):", "o": ["1 mol", "2 mol", "3 mol", "4 mol"], "a": 1, "e": "عدد المولات = 36 ÷ 18 = 2 mol."}, {"q": "أي الجسيمات دون الذرية الآتية يحمل شحنة كهربائية سالبة؟", "o": ["البروتون", "الإلكترون", "النيوترون", "النواة"], "a": 1, "e": "الإلكترون يحمل شحنة سالبة (-1)."}, {"q": "المواد التي توجد على يسار السهم في المعادلة الكيميائية تُسمّى:", "o": ["النواتج", "المتفاعلات", "المعاملات", "المحاليل"], "a": 1, "e": "المتفاعلات تكتب على يسار السهم."}, {"q": "تتركز معظم كتلة الذرة في:", "o": ["السحابة الإلكترونية", "النواة", "مستويات الطاقة", "الفراغ المحيط"], "a": 1, "e": "تتركز معظم كتلة الذرة في النواة."}, {"q": "مادة كيميائية نقية لا يمكن تجزئتها إلى أجزاء أصغر بطرائق فيزيائية أو كيميائية:", "o": ["العنصر", "المركب", "المخلوط", "المحلول"], "a": 0, "e": "العنصر أبسط صورة نقية للمادة."}, {"q": "أي المعادلات الآتية تمثل تفاعل تفكك؟", "o": ["2Na + Cl₂ → 2NaCl", "Zn + 2HCl → ZnCl₂ + H₂", "2H₂O₂ → 2H₂O + O₂", "HCl + NaOH → NaCl + H₂O"], "a": 2, "e": "تفكك مركب واحد لإنتاج مادتين أو أكثر."}, {"q": "عند تفاعل (12 g) من الكربون مع (32 g) من الأكسجين تفاعلاً كاملاً لتكوين ثاني أكسيد الكربون فقط، ما كتلة الناتج؟", "o": ["20 g", "44 g", "38 g", "54 g"], "a": 1, "e": "وفق قانون حفظ الكتلة: 12 + 32 = 44 g."}, {"q": "جسيم ذري متعادل كهربائياً ويوجد داخل نواة الذرة:", "o": ["الإلكترون", "البروتون", "النيوترون", "جسيم ألفا"], "a": 2, "e": "النيوترون متعادل الشحنة داخل النواة."}, {"q": "أي حالات المادة الآتية لها حجم ثابت وشكل غير ثابت؟", "o": ["الصلبة", "السائلة", "الغازية", "البلازما"], "a": 1, "e": "المادة السائلة تأخذ شكل الوعاء مع ثبات حجمها."}, {"q": "المول هو وحدة تُستخدم في النظام الدولي لقياس:", "o": ["كمية المادة", "الكتلة", "الحجم", "الكثافة"], "a": 0, "e": "المول وحدة قياس كمية المادة."}, {"q": "قانون ينص على أن الكتلة لا تفنى ولا تُستحدث أثناء التفاعل الكيميائي:", "o": ["النسب الثابتة", "النسب المتضاعفة", "حفظ الكتلة", "بويل"], "a": 2, "e": "قانون حفظ الكتلة: كتل المتفاعلات تساوي كتل النواتج."}, {"q": "أي المواد الآتية تُعدّ مخلوطاً متجانساً؟", "o": ["الماء والزيت", "الرمل وبرادة الحديد", "ملح الطعام المذاب في الماء", "سلطة الخضروات"], "a": 2, "e": "ملح الطعام المذاب في الماء يكوّن محلولاً متجانساً."}, {"q": "بحث يُجرى للحصول على المعرفة من أجل المعرفة نفسها:", "o": ["البحث التطبيقي", "البحث النظري", "البحث الصناعي", "البحث الميداني"], "a": 1, "e": "البحث النظري يهدف لزيادة المعرفة العلمية."}, {"q": "وحدة قياس الكتلة المولية في النظام الدولي هي:", "o": ["g/mol", "mol/L", "g/cm³", "kg/m"], "a": 0, "e": "وحدة الكتلة المولية هي g/mol."}, {"q": "طبقة في الغلاف الجوي تحمي المخلوقات الحية من الأشعة فوق البنفسجية الضارة:", "o": ["الأوزون", "النيتروجين", "الهيدروجين", "بخار الماء"], "a": 0, "e": "طبقة الأوزون تمتص الأشعة فوق البنفسجية الضارة."}, {"q": "العامل الذي لا يتغير أثناء التجربة ويُستخدم للمقارنة هو:", "o": ["المتغير التابع", "المتغير المستقل", "الضابط", "الفرضية"], "a": 2, "e": "الضابط معيار ثابت للمقارنة."}, {"q": "أجرى طالب تجربة عدة مرات وحصل على نتائج متقاربة، الهدف من تكرار التجربة هو:", "o": ["تغيير الفرضية", "زيادة عدد المتغيرات", "التأكد من موثوقية النتائج", "الاستغناء عن تسجيل البيانات"], "a": 2, "e": "تكرار التجربة يضمن دقة النتائج وموثوقيتها."}, {"q": "العالم الذي اقترح أن المادة تتكون من ذرات كروية مصمتة هو:", "o": ["دالتون", "طومسون", "رذرفورد", "بور"], "a": 0, "e": "اقترح دالتون أن المادة تتكون من ذرات غير قابلة للانقسام."}, {"q": "كم تبلغ الكتلة المولية لغاز ثاني أكسيد الكربون (CO₂)؟ (C = 12 , O = 16):", "o": ["28 g/mol", "32 g/mol", "44 g/mol", "48 g/mol"], "a": 2, "e": "12 + (2 × 16) = 44 g/mol."}, {"q": "أي فروع الكيمياء الآتية يدرس أنواع المواد ومكوناتها؟", "o": ["الكيمياء الحيوية", "الكيمياء التحليلية", "الكيمياء البيئية", "الكيمياء الذرية"], "a": 1, "e": "الكيمياء التحليلية تدرس أنواع المواد ومكوناتها."}],P0=[{"t": "احسبي كتلة (2 mol) من الكالسيوم (Ca).", "g": "المعطيات: الكتلة المولية للكالسيوم = 40 g/mol", "s": [{"l": "الكتلة بالجرام (g)", "v": 80, "u": "g", "f": "2 × 40 = 80 g"}]}, {"t": "احسبي عدد مولات عينة كتلتها (90 g) من الماء (H₂O).", "g": "المعطيات: H = 1 , O = 16", "s": [{"l": "الكتلة المولية (g/mol)", "v": 18, "u": "g/mol", "f": "(2×1) + 16 = 18 g/mol"}, {"l": "عدد المولات (mol)", "v": 5, "u": "mol", "f": "90 ÷ 18 = 5 mol"}]}, {"t": "احسبي عدد ذرات الصوديوم في عينة فيها (0.5 mol) من الصوديوم (Na).", "g": "المعطيات: عدد أفوجادرو = 6.02 × 10²³ ذرة/mol", "s": [{"l": "المعامل المضروب في (10²³)", "v": 3.01, "u": "× 10²³ ذرة", "f": "0.5 × 6.02 = 3.01 × 10²³"}]}, {"t": "احسبي عدد مولات عينة كتلتها (80 g) من أكسيد المغنيسيوم (MgO).", "g": "المعطيات: Mg = 24 , O = 16", "s": [{"l": "الكتلة المولية (g/mol)", "v": 40, "u": "g/mol", "f": "24 + 16 = 40 g/mol"}, {"l": "عدد المولات (mol)", "v": 2, "u": "mol", "f": "80 ÷ 40 = 2 mol"}]}],L=["أ","ب","ج","د"];
+let M=JSON.parse(JSON.stringify(M0)),P=JSON.parse(JSON.stringify(P0)),ms={},ps={};
+let tot=2700,rem=2700,iv=null,run=false,muted=false,alarmIv=null;
+
+let actx=null;
+function getCtx(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
+
+function tone(freq,type,dur,delay=0,vol=0.24){
+  if(muted)return;
+  try{
+    const ctx=getCtx(),osc=ctx.createOscillator(),g=ctx.createGain();
+    osc.type=type;osc.frequency.setValueAtTime(freq,ctx.currentTime+delay);
+    g.gain.setValueAtTime(vol,ctx.currentTime+delay);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+delay+dur);
+    osc.connect(g);g.connect(ctx.destination);
+    osc.start(ctx.currentTime+delay);osc.stop(ctx.currentTime+delay+dur);
+  }catch(e){}
+}
+
+function playCorrect(){
+  tone(523.25,'sine',0.16,0,0.24);
+  tone(659.25,'sine',0.18,0.11,0.24);
+  tone(783.99,'triangle',0.3,0.22,0.28);
+}
+
+function playWrong(){
+  tone(240,'sawtooth',0.22,0,0.2);
+  tone(175,'sawtooth',0.35,0.17,0.22);
+}
+
+function playAlarmPulse(){
+  tone(880,'square',0.15,0,0.26);
+  tone(1174.66,'square',0.15,0.18,0.26);
+  tone(880,'square',0.15,0.36,0.26);
+  tone(1174.66,'square',0.24,0.54,0.28);
+}
+
+function startContinuousAlarm(){
+  stopAlarm();
+  document.getElementById('tbox').classList.add('ringing');
+  document.getElementById('stopAlarmBtn').classList.remove('hide');
+  playAlarmPulse();
+  alarmIv=setInterval(playAlarmPulse,1050);
+}
+
+function stopAlarm(){
+  if(alarmIv){clearInterval(alarmIv);alarmIv=null}
+  document.getElementById('tbox').classList.remove('ringing');
+  document.getElementById('stopAlarmBtn').classList.add('hide');
+}
+
+function toggleMute(){
+  muted=!muted;
+  document.getElementById('sndBtn').textContent=muted?'🔇 الصوت: مكتوم':'🔊 الصوت: مفعّل';
+  if(muted)stopAlarm();
+}
+
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function setPreset(){stopAlarm();pauseT();tot=+document.getElementById('tsel').value;rem=tot;document.getElementById('tdisp').textContent=fmt(rem);document.getElementById('tbox').classList.remove('warn');document.getElementById('tbtn').textContent='ابدئي'}
+function toggleT(){
+  stopAlarm();
+  if(run){pauseT();return}
+  getCtx();
+  if(rem<=0)rem=tot;
+  run=true;document.getElementById('tbtn').textContent='إيقاف';
+  iv=setInterval(()=>{
+    rem--;
+    document.getElementById('tdisp').textContent=fmt(Math.max(0,rem));
+    if(rem<=30&&rem>0){
+      document.getElementById('tbox').classList.add('warn');
+      tone(660,'sine',0.08,0,0.12);
+    }
+    if(rem<=0){
+      pauseT();
+      document.getElementById('tbtn').textContent='انتهى';
+      startContinuousAlarm();
+    }
+  },1000);
+}
+function pauseT(){run=false;clearInterval(iv);document.getElementById('tbtn').textContent='استئناف'}
+function resetT(){stopAlarm();pauseT();rem=tot;document.getElementById('tdisp').textContent=fmt(rem);document.getElementById('tbox').classList.remove('warn');document.getElementById('tbtn').textContent='ابدئي'}
+
+function hud(){
+  let c=0,d=0;
+  Object.values(ms).forEach(x=>{if(x.a){d++;if(x.ok)c++}});
+  Object.keys(ps).filter(k=>k.startsWith('p_')).forEach(k=>{d++;if(ps[k])c++});
+  document.getElementById('sc').textContent=c;
+  document.getElementById('dn').textContent=d;
+  document.getElementById('pbar').style.width=Math.round(d/63*100)+'%';
+}
+
+function drawM(){
+  const b=document.getElementById('mcqBox');b.innerHTML='';
+  M.forEach((it,i)=>{
+    const st=ms[i],d=document.createElement('div');d.className='qcard';
+    const ops=it.o.map((t,j)=>{
+      let cl='opt',dis='';
+      if(st&&st.a){
+        dis='disabled';
+        if(j===it.a)cl+=' ok';
+        else if(j===st.c)cl+=' no';
+      }
+      return `<button class="${cl}" ${dis} onclick="ans(${i},${j})"><span class="okey">${L[j]}</span><span dir="auto">${t}</span></button>`;
+    }).join('');
+    let fc='fb',ft='';
+    if(st&&st.a){
+      fc+=st.ok?' show ok':' show no';
+      const rightAns=`(${L[it.a]}) ${it.o[it.a]}`;
+      ft=st.ok
+        ? `<span class="fb-title">✅ أحسنت! إجابة صحيحة</span>التغذية الراجعة: ${it.e}`
+        : `<span class="fb-title">❌ إجابة خاطئة — الإجابة الصحيحة هي: ${rightAns}</span>التغذية الراجعة: ${it.e}`;
+    }
+    d.innerHTML=`<div class="qhead"><div class="elem-box"><span class="elem-num">Q</span><span class="elem-sym">${i+1}</span></div><div class="qtxt">${it.q}</div></div><div class="opts">${ops}</div><div class="${fc}">${ft}</div>`;
+    b.appendChild(d);
+  });
+}
+
+function ans(i,j){
+  if(ms[i]&&ms[i].a)return;
+  if(!run&&rem===tot)toggleT();
+  const ok=(j===M[i].a);
+  if(ok)playCorrect();else playWrong();
+  ms[i]={a:true,c:j,ok};
+  drawM();hud();
+}
+
+function drawP(){
+  const b=document.getElementById('prbBox');b.innerHTML='';
+  P.forEach((pr,i)=>{
+    const d=document.createElement('div');d.className='pcard';
+    const stp=pr.s.map((s,k)=>{
+      const key=i+'_'+k,sv=ps[key]||{v:'',m:'',c:''};
+      return `<div class="srow"><div class="slbl">${s.l} :</div><input type="number" step="any" class="sinp" id="in_${key}" value="${sv.v}" placeholder="الناتج"><span style="color:var(--c1);font-weight:700">${s.u}</span><button class="btn-chk" onclick="chk(${i},${k})">تحققي</button><div class="sres" id="rs_${key}" style="color:${sv.c}">${sv.m}</div></div>`;
+    }).join('');
+    d.innerHTML=`<div class="qhead"><div class="elem-box" style="border-color:rgba(255,171,0,.5)"><span class="elem-num" style="color:var(--c4)">مول</span><span class="elem-sym">${i+1}</span></div><div class="qtxt">${pr.t}</div></div><div class="given">${pr.g}</div>${stp}`;
+    b.appendChild(d);
+  });
+}
+
+function chk(i,k){
+  if(!run&&rem===tot)toggleT();
+  const key=i+'_'+k,s=P[i].s[k],v=parseFloat(document.getElementById('in_'+key).value);
+  if(isNaN(v)){alert('أدخلي رقماً أولاً');return}
+  const ok=Math.abs(v-s.v)<0.02;
+  if(ok)playCorrect();else playWrong();
+  const m=ok
+    ? `✅ أحسنت! إجابة صحيحة — خطوات الحل: ${s.f}`
+    : `❌ إجابة خاطئة — الناتج الصحيح (${s.v} ${s.u}) | خطوات الحل: ${s.f}`;
+  const c=ok?'#00e676':'#ff8a80';
+  ps[key]={v:document.getElementById('in_'+key).value,m,c};
+  const done=P[i].s.every((_,x)=>Boolean(ps[i+'_'+x]));
+  const allOk=P[i].s.every((_,x)=>{const val=parseFloat((ps[i+'_'+x]&&ps[i+'_'+x].v)||'');return !isNaN(val)&&Math.abs(val-P[i].s[x].v)<0.02});
+  if(done)ps['p_'+i]=allOk;
+  const r=document.getElementById('rs_'+key);r.textContent=m;r.style.color=c;hud();
+}
+
+function go(t){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  if(t==='all'){document.getElementById('bAll').classList.add('active');document.getElementById('mcqBox').classList.remove('hide');document.getElementById('prbBox').classList.remove('hide')}
+  else if(t==='mcq'){document.getElementById('bMcq').classList.add('active');document.getElementById('mcqBox').classList.remove('hide');document.getElementById('prbBox').classList.add('hide')}
+  else{document.getElementById('bPrb').classList.add('active');document.getElementById('mcqBox').classList.add('hide');document.getElementById('prbBox').classList.remove('hide')}
+}
+
+function mix(){
+  for(let i=M.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[M[i],M[j]]=[M[j],M[i]]}
+  for(let i=P.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[P[i],P[j]]=[P[j],P[i]]}
+  ms={};ps={};resetT();drawM();drawP();hud();
+}
+
+drawM();drawP();hud();
+</script>
+</body>
+</html>
